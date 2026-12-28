@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="zh">
+<html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>致佳佳 · 星光告白</title>
+    <title>天黑黑 · 孙燕姿</title>
     <style>
         * {
             margin: 0;
@@ -13,421 +13,305 @@
 
         body {
             min-height: 100vh;
-            background: radial-gradient(circle at 10% 20%, #1a1a2e, #0f0c29, #0a0a1a);
+            font-family: 'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', sans-serif;
+            /* 背景图片：深色雨夜氛围，来自 Unsplash 免费图库 */
+            background-image: url('https://images.unsplash.com/photo-1515694346937-94d85e41e6f0?q=80&w=2070&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            background-color: #1a1a2e;
             display: flex;
-            justify-content: center;
             align-items: center;
-            font-family: 'Segoe UI', 'Poppins', system-ui, sans-serif;
-            overflow: hidden;
+            justify-content: center;
+            padding: 40px 20px;
             position: relative;
         }
 
-        /* 浪漫星空背景闪烁 */
-        .stars {
-            position: absolute;
-            inset: 0;
+        /* 深色遮罩，让文字更清晰，同时保留背景氛围 */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(10, 10, 20, 0.72);
+            backdrop-filter: blur(3px);
+            z-index: 0;
+        }
+
+        /* 雨滴装饰层 */
+        .rain {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
             pointer-events: none;
             z-index: 1;
+            overflow: hidden;
         }
 
-        .star {
+        .rain span {
             position: absolute;
-            background: white;
-            border-radius: 50%;
-            opacity: 0.7;
-            animation: twinkle var(--duration) infinite ease-in-out;
-            box-shadow: 0 0 6px rgba(255, 255, 200, 0.8);
+            top: -10%;
+            width: 1px;
+            height: 60px;
+            background: linear-gradient(to bottom, transparent, rgba(255, 255, 255, 0.25));
+            animation: fall linear infinite;
         }
 
-        @keyframes twinkle {
-            0%, 100% { opacity: 0.2; transform: scale(0.8); }
-            50% { opacity: 1; transform: scale(1.2); }
+        @keyframes fall {
+            0% {
+                transform: translateY(0) translateX(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(110vh) translateX(-20px);
+                opacity: 0;
+            }
         }
 
-        /* 主卡片容器 */
-        .card {
+        /* 歌词卡片 */
+        .lyric-card {
             position: relative;
-            z-index: 10;
-            background: rgba(255, 255, 255, 0.05);
+            z-index: 2;
+            max-width: 680px;
+            width: 100%;
+            background: rgba(18, 18, 28, 0.55);
             backdrop-filter: blur(12px);
             -webkit-backdrop-filter: blur(12px);
-            border-radius: 48px;
-            padding: 2rem 2.5rem;
-            max-width: 750px;
-            width: 90%;
-            border: 1px solid rgba(255, 180, 220, 0.3);
-            box-shadow: 0 30px 50px rgba(0, 0, 0, 0.6), 0 0 0 2px rgba(255, 200, 230, 0.1) inset;
+            border-radius: 28px;
+            padding: 56px 48px;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.03) inset;
+            color: #eaeaea;
+            transition: transform 0.3s ease;
+        }
+
+        .lyric-card:hover {
+            transform: translateY(-2px);
+        }
+
+        /* 歌曲信息头部 */
+        .song-header {
             text-align: center;
-            color: #fff4f9;
-            animation: floatIn 1.2s cubic-bezier(0.23, 1, 0.32, 1);
+            margin-bottom: 40px;
+            padding-bottom: 28px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
         }
 
-        @keyframes floatIn {
-            from { opacity: 0; transform: translateY(40px) scale(0.96); }
-            to { opacity: 1; transform: translateY(0) scale(1); }
-        }
-
-        /* 动态标题 */
-        .title {
-            font-size: 3.2rem;
-            font-weight: 700;
-            letter-spacing: 6px;
-            text-shadow: 0 0 20px #ff9ecd, 0 0 40px #ff66aa, 0 0 80px #ff3b8b;
-            margin-bottom: 0.5rem;
-            animation: glowPulse 2.5s infinite alternate;
-        }
-
-        @keyframes glowPulse {
-            from { text-shadow: 0 0 15px #ffb3d9, 0 0 30px #ff85b3, 0 0 60px #ff4d8c; }
-            to { text-shadow: 0 0 25px #ffcce6, 0 0 55px #ff99bb, 0 0 100px #ff3377; }
-        }
-
-        .sub {
-            font-size: 1.2rem;
-            letter-spacing: 4px;
-            font-weight: 300;
-            color: #ffd9ec;
-            margin-bottom: 2rem;
-            opacity: 0.9;
-            border-bottom: 1px dashed rgba(255, 160, 200, 0.5);
-            padding-bottom: 0.8rem;
-            display: inline-block;
-        }
-
-        /* 爱心跳动区域 */
-        .heart-area {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            margin: 1.5rem 0 1rem;
-            gap: 15px;
-            flex-wrap: wrap;
-        }
-
-        .big-heart {
-            filter: drop-shadow(0 0 20px #ff4d8c);
-            animation: heartBeat 1.8s infinite ease-in-out;
-            width: 100px;
-            height: 100px;
-        }
-
-        @keyframes heartBeat {
-            0% { transform: scale(1); }
-            25% { transform: scale(1.12); }
-            40% { transform: scale(0.98); }
-            60% { transform: scale(1.08); }
-            80% { transform: scale(0.99); }
-            100% { transform: scale(1); }
-        }
-
-        /* 告白文字区域 */
-        .message {
-            background: rgba(30, 10, 30, 0.5);
-            border-radius: 40px;
-            padding: 1.8rem 1.8rem;
-            margin: 1.5rem 0 1.8rem;
-            border-left: 4px solid #ff8ab3;
-            border-right: 4px solid #ff8ab3;
-            box-shadow: 0 0 30px rgba(255, 100, 150, 0.3);
-            backdrop-filter: blur(4px);
-        }
-
-        .message p {
-            font-size: 1.6rem;
-            line-height: 1.8;
-            font-weight: 400;
-            letter-spacing: 1px;
-            word-break: break-word;
-        }
-
-        .highlight {
-            color: #ffb3d9;
+        .song-title {
+            font-size: 2.6rem;
             font-weight: 600;
-            text-decoration: underline wavy #ff4d8c;
-            text-underline-offset: 8px;
-            animation: softGlow 2s infinite alternate;
+            letter-spacing: 6px;
+            color: #f5e6d3;
+            text-shadow: 0 2px 20px rgba(0, 0, 0, 0.6);
+            margin-bottom: 12px;
+            font-family: 'Songti SC', 'SimSun', 'Noto Serif SC', serif;
         }
 
-        @keyframes softGlow {
-            from { text-shadow: 0 0 2px #ff99bb; }
-            to { text-shadow: 0 0 12px #ff3388, 0 0 25px #ff66aa; }
+        .song-artist {
+            font-size: 1.1rem;
+            letter-spacing: 4px;
+            color: #b8b8c8;
+            font-weight: 300;
         }
 
-        /* 签名 */
-        .signature {
-            font-size: 1.3rem;
-            color: #ffe0f0;
+        .song-artist span {
+            color: #d4c5b0;
+            font-weight: 400;
+        }
+
+        .song-meta {
             margin-top: 10px;
+            font-size: 0.8rem;
+            color: #8888a0;
+            letter-spacing: 1px;
+        }
+
+        /* 歌词主体 */
+        .lyrics {
+            font-size: 1.05rem;
+            line-height: 2.1;
+            text-align: center;
+            color: #d8d8e0;
+            font-weight: 300;
+            letter-spacing: 0.5px;
+        }
+
+        .lyrics p {
+            margin: 0 0 6px 0;
+        }
+
+        /* 童谣部分 —— 闽南语，用暖色突出 */
+        .lyrics .dialect {
+            color: #e8c9a0;
+            font-weight: 400;
+            letter-spacing: 3px;
+            font-size: 1.15rem;
+            margin: 10px 0;
+            text-shadow: 0 0 20px rgba(232, 201, 160, 0.2);
+        }
+
+        /* 副歌情感段落 */
+        .lyrics .chorus {
+            color: #c8c8d8;
+            margin-top: 8px;
+        }
+
+        /* 结尾升华部分 */
+        .lyrics .outro {
+            margin-top: 16px;
+            color: #e0d8cc;
             font-style: italic;
-            display: flex;
-            justify-content: flex-end;
-            align-items: center;
-            gap: 12px;
         }
 
-        .signature span {
-            font-size: 1.8rem;
-            animation: wiggle 0.8s infinite alternate;
-            display: inline-block;
+        /* 段落间距 */
+        .lyrics .stanza {
+            margin-bottom: 22px;
         }
 
-        @keyframes wiggle {
-            from { transform: rotate(-3deg); }
-            to { transform: rotate(3deg); }
-        }
-
-        /* 按钮区域 */
-        .button-group {
-            display: flex;
-            justify-content: center;
-            gap: 20px;
-            flex-wrap: wrap;
-            margin-top: 2rem;
-        }
-
-        .btn {
-            background: rgba(255, 120, 160, 0.2);
-            border: 1.5px solid #ff99bb;
-            padding: 0.9rem 2.2rem;
-            border-radius: 50px;
-            font-size: 1.2rem;
-            font-weight: 500;
-            color: #fff0f5;
+        /* 底部装饰 */
+        .footer-note {
+            text-align: center;
+            margin-top: 36px;
+            padding-top: 24px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            font-size: 0.75rem;
+            color: #6a6a80;
             letter-spacing: 2px;
-            cursor: pointer;
-            backdrop-filter: blur(6px);
-            transition: 0.3s;
-            box-shadow: 0 0 15px rgba(255, 100, 150, 0.3);
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            text-decoration: none;
-            font-family: inherit;
         }
 
-        .btn:hover {
-            background: rgba(255, 130, 170, 0.4);
-            border-color: #ffc0d5;
-            box-shadow: 0 0 30px #ff66aa, 0 0 10px #ff99bb inset;
-            transform: scale(1.02);
-            color: white;
-        }
-
-        .btn:active {
-            transform: scale(0.98);
-        }
-
-        /* 飘浮爱心 (JS生成) */
-        .floating-heart {
-            position: fixed;
-            pointer-events: none;
-            z-index: 50;
-            font-size: 1.8rem;
-            animation: floatUp 4s ease-out forwards;
-            opacity: 0.8;
-            filter: drop-shadow(0 0 8px #ff4d8c);
-            color: #ff6b9d;
-        }
-
-        @keyframes floatUp {
-            0% { opacity: 0.9; transform: translateY(0) scale(0.6) rotate(0deg); }
-            30% { opacity: 1; }
-            100% { opacity: 0; transform: translateY(-300px) scale(1.8) rotate(25deg); }
-        }
-
-        /* 响应式调整 */
+        /* 响应式 */
         @media (max-width: 600px) {
-            .card { padding: 1.8rem 1.2rem; }
-            .title { font-size: 2.4rem; letter-spacing: 2px; }
-            .message p { font-size: 1.2rem; }
-            .big-heart { width: 70px; height: 70px; }
-            .btn { padding: 0.7rem 1.4rem; font-size: 1rem; }
+            .lyric-card {
+                padding: 36px 24px;
+                border-radius: 20px;
+            }
+
+            .song-title {
+                font-size: 2rem;
+                letter-spacing: 4px;
+            }
+
+            .lyrics {
+                font-size: 0.95rem;
+                line-height: 2;
+            }
+
+            .lyrics .dialect {
+                font-size: 1.05rem;
+                letter-spacing: 2px;
+            }
+        }
+
+        /* 减少动画偏好 */
+        @media (prefers-reduced-motion: reduce) {
+            .rain span {
+                animation: none;
+                display: none;
+            }
+            .lyric-card {
+                transition: none;
+            }
         }
     </style>
 </head>
 <body>
 
-    <!-- 星空背景（由JS生成） -->
-    <div class="stars" id="starsContainer"></div>
+    <!-- 雨滴装饰 -->
+    <div class="rain" aria-hidden="true">
+        <span style="left: 5%; animation-duration: 1.8s; animation-delay: 0s; height: 50px;"></span>
+        <span style="left: 12%; animation-duration: 2.2s; animation-delay: 0.3s; height: 70px;"></span>
+        <span style="left: 20%; animation-duration: 1.6s; animation-delay: 0.7s; height: 40px;"></span>
+        <span style="left: 28%; animation-duration: 2.5s; animation-delay: 0.1s; height: 80px;"></span>
+        <span style="left: 36%; animation-duration: 1.9s; animation-delay: 1.2s; height: 55px;"></span>
+        <span style="left: 45%; animation-duration: 2.0s; animation-delay: 0.5s; height: 65px;"></span>
+        <span style="left: 53%; animation-duration: 1.7s; animation-delay: 0.9s; height: 45px;"></span>
+        <span style="left: 62%; animation-duration: 2.3s; animation-delay: 0.2s; height: 75px;"></span>
+        <span style="left: 70%; animation-duration: 1.5s; animation-delay: 1.5s; height: 40px;"></span>
+        <span style="left: 78%; animation-duration: 2.1s; animation-delay: 0.4s; height: 60px;"></span>
+        <span style="left: 86%; animation-duration: 1.8s; animation-delay: 1.0s; height: 50px;"></span>
+        <span style="left: 93%; animation-duration: 2.4s; animation-delay: 0.6s; height: 70px;"></span>
+    </div>
 
-    <!-- 主卡片 -->
-    <div class="card">
-        <h1 class="title">致 佳 佳</h1>
-        <div class="sub">✨ 星光予你 · 心动予我 ✨</div>
-
-        <!-- 大爱心与装饰 -->
-        <div class="heart-area">
-            <svg class="big-heart" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5C2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3C19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill="#ff4d6d" stroke="#ffb3c6" stroke-width="0.5"/>
-            </svg>
-            <svg width="40" height="40" viewBox="0 0 24 24" fill="#ffb3d9">
-                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5C2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3C19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill="#ff8ab3"/>
-            </svg>
+    <!-- 歌词卡片 -->
+    <div class="lyric-card">
+        <div class="song-header">
+            <div class="song-title">天黑黑</div>
+            <div class="song-artist">孙燕姿 <span>·</span> 2000</div>
+            <div class="song-meta">词：廖莹如 / 吴依铮　曲：李偲菘</div>
         </div>
 
-        <!-- 表白文字 -->
-        <div class="message">
-            <p>
-                佳佳，<br>
-                你是我 <span class="highlight">宇宙里最温柔的奇迹</span><br>
-                遇见你之后，所有的星星都 <span class="highlight">落在我心上</span> ♡
-            </p>
+        <div class="lyrics">
+            <!-- 第一段：童年 -->
+            <div class="stanza">
+                <p>我的小时候　吵闹任性的时候</p>
+                <p>我的外婆　总会唱歌哄我</p>
+                <p>夏天的午后　老老的歌安慰我</p>
+                <p>那首歌好像这样唱的</p>
+                <p class="dialect">天黑黑　欲落雨</p>
+                <p class="dialect">天黑黑　黑黑</p>
+            </div>
+
+            <!-- 第二段：成长 -->
+            <div class="stanza">
+                <p>离开小时候　有了自己的生活</p>
+                <p>新鲜的歌　新鲜的念头</p>
+                <p>任性和冲动　无法控制的时候</p>
+                <p>我忘记　还有这样的歌</p>
+                <p class="dialect">天黑黑　欲落雨</p>
+                <p class="dialect">天黑黑　黑黑</p>
+            </div>
+
+            <!-- 第三段：成人世界 -->
+            <div class="stanza chorus">
+                <p>我爱上　让我奋不顾身的一个人</p>
+                <p>我以为　这就是我所追求的世界</p>
+                <p>然而横冲直撞　被误解被骗</p>
+                <p>是否成人的世界背后　总有残缺</p>
+                <p>我走在　每天必须面对的分岔路</p>
+                <p>我怀念　过去单纯美好的小幸福</p>
+                <p>爱总是让人哭　让人觉得不满足</p>
+                <p>天空很大却看不清楚　好孤独</p>
+            </div>
+
+            <!-- 重复副歌 -->
+            <div class="stanza chorus">
+                <p>我爱上　让我奋不顾身的一个人</p>
+                <p>我以为　这就是我所追求的世界</p>
+                <p>然而横冲直撞　被误解被骗</p>
+                <p>是否成人的世界背后　总有残缺</p>
+                <p>我走在　每天必须面对的分岔路</p>
+                <p>我怀念　过去单纯美好的小幸福</p>
+                <p>爱总是让人哭　让人觉得不满足</p>
+                <p>天空很大却看不清楚　好孤独</p>
+            </div>
+
+            <!-- 结尾：回归 -->
+            <div class="stanza outro">
+                <p>天黑的时候　我又想起那首歌</p>
+                <p>突然期待　下起安静的雨</p>
+                <p>原来外婆的道理早就唱给我听</p>
+                <p>下起雨　也要勇敢前进</p>
+                <p>我相信　一切都会平息</p>
+                <p>我现在　好想回家去</p>
+                <p class="dialect">天黑黑　欲落雨</p>
+                <p class="dialect">天黑黑　黑黑</p>
+            </div>
         </div>
 
-        <!-- 署名 -->
-        <div class="signature">
-            <span>💌</span> 永远偏爱你的人
-        </div>
-
-        <!-- 互动按钮 -->
-        <div class="button-group">
-            <button class="btn" id="heartBtn">
-                <span>❤️</span> 点我心动
-            </button>
-            <button class="btn" id="starBtn">
-                <span>✨</span> 为你摘星
-            </button>
+        <div class="footer-note">
+            ♪ 下起雨 也要勇敢前进 ♪
         </div>
     </div>
 
-    <script>
-        (function() {
-            // ----- 1. 生成星空背景 -----
-            const starsContainer = document.getElementById('starsContainer');
-            const starCount = 120;
-
-            for (let i = 0; i < starCount; i++) {
-                const star = document.createElement('div');
-                star.classList.add('star');
-                const size = Math.random() * 3 + 1.5; // 1.5px ~ 4.5px
-                star.style.width = size + 'px';
-                star.style.height = size + 'px';
-                star.style.left = Math.random() * 100 + '%';
-                star.style.top = Math.random() * 100 + '%';
-                // 随机闪烁持续时间 2~6s
-                const duration = Math.random() * 4 + 2;
-                star.style.setProperty('--duration', duration + 's');
-                // 随机延迟，让星星错峰闪烁
-                star.style.animationDelay = Math.random() * 5 + 's';
-                starsContainer.appendChild(star);
-            }
-
-            // ----- 2. 飘浮爱心/星星特效 (通用) -----
-            function createFloatingHeart(emoji = '❤️', count = 1) {
-                for (let i = 0; i < count; i++) {
-                    const heart = document.createElement('div');
-                    heart.classList.add('floating-heart');
-                    heart.textContent = emoji;
-
-                    // 随机位置 (以视口中心为基准)
-                    const x = window.innerWidth * (0.2 + Math.random() * 0.6);
-                    const y = window.innerHeight * (0.4 + Math.random() * 0.3);
-                    heart.style.left = x + 'px';
-                    heart.style.top = y + 'px';
-
-                    // 随机大小
-                    const scale = 1.2 + Math.random() * 1.2;
-                    heart.style.fontSize = (16 * scale) + 'px';
-
-                    // 随机动画时长
-                    const duration = 3 + Math.random() * 2.5;
-                    heart.style.animationDuration = duration + 's';
-
-                    // 随机旋转方向
-                    const rotate = (Math.random() * 60 - 30) + 'deg';
-                    heart.style.transform = `rotate(${rotate})`;
-
-                    document.body.appendChild(heart);
-
-                    // 动画结束后移除元素
-                    setTimeout(() => {
-                        heart.remove();
-                    }, duration * 1000);
-                }
-            }
-
-            // ----- 3. 绑定按钮事件 -----
-            const heartBtn = document.getElementById('heartBtn');
-            const starBtn = document.getElementById('starBtn');
-
-            // 爱心按钮: 飘出爱心 + 轻微震动
-            heartBtn.addEventListener('click', (e) => {
-                e.preventDefault();
-                createFloatingHeart('❤️', 8);
-                createFloatingHeart('💖', 5);
-                createFloatingHeart('💗', 5);
-
-                // 让大爱心跳得更欢快 (临时增强动画)
-                const bigHeart = document.querySelector('.big-heart');
-                bigHeart.style.animation = 'none';
-                bigHeart.offsetHeight; // 触发重绘
-                bigHeart.style.animation = 'heartBeat 0.9s infinite ease-in-out';
-
-                // 2秒后恢复原来的节奏
-                setTimeout(() => {
-                    bigHeart.style.animation = 'heartBeat 1.8s infinite ease-in-out';
-                }, 2000);
-
-                // 按钮小反馈
-                heartBtn.style.transform = 'scale(0.95)';
-                setTimeout(() => heartBtn.style.transform = '', 150);
-            });
-
-            // 摘星按钮: 飘出星星和爱心
-            starBtn.addEventListener('click', (e) => {
-                e.preventDefault();
-                createFloatingHeart('✨', 8);
-                createFloatingHeart('⭐', 6);
-                createFloatingHeart('🌟', 4);
-                createFloatingHeart('💫', 4);
-
-                // 卡片微光闪动
-                const card = document.querySelector('.card');
-                card.style.transition = 'box-shadow 0.2s';
-                card.style.boxShadow = '0 0 50px #ffb3d9, 0 0 0 2px rgba(255, 200, 230, 0.4) inset';
-                setTimeout(() => {
-                    card.style.boxShadow = '0 30px 50px rgba(0, 0, 0, 0.6), 0 0 0 2px rgba(255, 200, 230, 0.1) inset';
-                }, 500);
-
-                starBtn.style.transform = 'scale(0.95)';
-                setTimeout(() => starBtn.style.transform = '', 150);
-            });
-
-            // ----- 4. 页面加载时自动飘出一些爱心 (营造氛围) -----
-            window.addEventListener('load', () => {
-                setTimeout(() => {
-                    createFloatingHeart('💕', 4);
-                    createFloatingHeart('✨', 3);
-                }, 400);
-                setTimeout(() => {
-                    createFloatingHeart('❤️', 3);
-                    createFloatingHeart('💖', 3);
-                }, 1200);
-            });
-
-            // ----- 5. 随机点击背景也可以飘小爱心 (彩蛋) -----
-            document.body.addEventListener('click', (e) => {
-                // 避免按钮点击时重复触发（按钮自己的事件已处理）
-                if (e.target.closest('.btn')) return;
-                // 在点击位置附近生成1-2个爱心
-                const x = e.clientX;
-                const y = e.clientY;
-                for (let i = 0; i < 2; i++) {
-                    const heart = document.createElement('div');
-                    heart.classList.add('floating-heart');
-                    heart.textContent = i === 0 ? '❤️' : '✨';
-                    heart.style.left = (x - 20 + Math.random() * 40) + 'px';
-                    heart.style.top = (y - 20 + Math.random() * 40) + 'px';
-                    heart.style.fontSize = (18 + Math.random() * 12) + 'px';
-                    heart.style.animationDuration = (2.5 + Math.random() * 2) + 's';
-                    document.body.appendChild(heart);
-                    setTimeout(() => heart.remove(), 4000);
-                }
-            });
-
-            // 平滑处理窗口大小改变 (防止爱心位置错乱，但无伤大雅)
-            // 另外也可以给大爱心添加一个额外的装饰
-        })();
-    </script>
 </body>
 </html>
