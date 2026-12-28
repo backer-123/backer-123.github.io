@@ -1,261 +1,433 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>情绪垃圾桶</title>
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>致佳佳 · 星光告白</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
-    body {
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: #0f0f0f;
-      color: #e0e0e0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
-      padding: 20px;
-      transition: background 0.6s ease;
-    }
+        body {
+            min-height: 100vh;
+            background: radial-gradient(circle at 10% 20%, #1a1a2e, #0f0c29, #0a0a1a);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Segoe UI', 'Poppins', system-ui, sans-serif;
+            overflow: hidden;
+            position: relative;
+        }
 
-    .container {
-      width: 100%;
-      max-width: 520px;
-      text-align: center;
-    }
+        /* 浪漫星空背景闪烁 */
+        .stars {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            z-index: 1;
+        }
 
-    h1 {
-      font-size: 1.8rem;
-      font-weight: 500;
-      margin-bottom: 8px;
-      letter-spacing: 2px;
-    }
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            opacity: 0.7;
+            animation: twinkle var(--duration) infinite ease-in-out;
+            box-shadow: 0 0 6px rgba(255, 255, 200, 0.8);
+        }
 
-    .subtitle {
-      font-size: 0.95rem;
-      color: #888;
-      margin-bottom: 40px;
-    }
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.2; transform: scale(0.8); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
 
-    textarea {
-      width: 100%;
-      height: 160px;
-      background: #1a1a1a;
-      border: 1px solid #333;
-      border-radius: 16px;
-      padding: 20px;
-      color: #e0e0e0;
-      font-size: 1.05rem;
-      line-height: 1.6;
-      resize: none;
-      outline: none;
-      transition: border-color 0.3s;
-    }
+        /* 主卡片容器 */
+        .card {
+            position: relative;
+            z-index: 10;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-radius: 48px;
+            padding: 2rem 2.5rem;
+            max-width: 750px;
+            width: 90%;
+            border: 1px solid rgba(255, 180, 220, 0.3);
+            box-shadow: 0 30px 50px rgba(0, 0, 0, 0.6), 0 0 0 2px rgba(255, 200, 230, 0.1) inset;
+            text-align: center;
+            color: #fff4f9;
+            animation: floatIn 1.2s cubic-bezier(0.23, 1, 0.32, 1);
+        }
 
-    textarea:focus {
-      border-color: #666;
-    }
+        @keyframes floatIn {
+            from { opacity: 0; transform: translateY(40px) scale(0.96); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
 
-    textarea::placeholder {
-      color: #555;
-    }
+        /* 动态标题 */
+        .title {
+            font-size: 3.2rem;
+            font-weight: 700;
+            letter-spacing: 6px;
+            text-shadow: 0 0 20px #ff9ecd, 0 0 40px #ff66aa, 0 0 80px #ff3b8b;
+            margin-bottom: 0.5rem;
+            animation: glowPulse 2.5s infinite alternate;
+        }
 
-    .btn {
-      margin-top: 24px;
-      padding: 14px 48px;
-      font-size: 1rem;
-      background: #222;
-      color: #e0e0e0;
-      border: 1px solid #444;
-      border-radius: 50px;
-      cursor: pointer;
-      transition: all 0.3s;
-      letter-spacing: 1px;
-    }
+        @keyframes glowPulse {
+            from { text-shadow: 0 0 15px #ffb3d9, 0 0 30px #ff85b3, 0 0 60px #ff4d8c; }
+            to { text-shadow: 0 0 25px #ffcce6, 0 0 55px #ff99bb, 0 0 100px #ff3377; }
+        }
 
-    .btn:hover {
-      background: #2a2a2a;
-      border-color: #666;
-    }
+        .sub {
+            font-size: 1.2rem;
+            letter-spacing: 4px;
+            font-weight: 300;
+            color: #ffd9ec;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+            border-bottom: 1px dashed rgba(255, 160, 200, 0.5);
+            padding-bottom: 0.8rem;
+            display: inline-block;
+        }
 
-    .btn:active {
-      transform: scale(0.97);
-    }
+        /* 爱心跳动区域 */
+        .heart-area {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 1.5rem 0 1rem;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
 
-    .btn:disabled {
-      opacity: 0.5;
-      cursor: not-allowed;
-    }
+        .big-heart {
+            filter: drop-shadow(0 0 20px #ff4d8c);
+            animation: heartBeat 1.8s infinite ease-in-out;
+            width: 100px;
+            height: 100px;
+        }
 
-    /* 提交后的状态 */
-    .result {
-      display: none;
-      animation: fadeIn 0.8s ease;
-    }
+        @keyframes heartBeat {
+            0% { transform: scale(1); }
+            25% { transform: scale(1.12); }
+            40% { transform: scale(0.98); }
+            60% { transform: scale(1.08); }
+            80% { transform: scale(0.99); }
+            100% { transform: scale(1); }
+        }
 
-    .result.show {
-      display: block;
-    }
+        /* 告白文字区域 */
+        .message {
+            background: rgba(30, 10, 30, 0.5);
+            border-radius: 40px;
+            padding: 1.8rem 1.8rem;
+            margin: 1.5rem 0 1.8rem;
+            border-left: 4px solid #ff8ab3;
+            border-right: 4px solid #ff8ab3;
+            box-shadow: 0 0 30px rgba(255, 100, 150, 0.3);
+            backdrop-filter: blur(4px);
+        }
 
-    .result-icon {
-      font-size: 3rem;
-      margin-bottom: 20px;
-      opacity: 0.8;
-    }
+        .message p {
+            font-size: 1.6rem;
+            line-height: 1.8;
+            font-weight: 400;
+            letter-spacing: 1px;
+            word-break: break-word;
+        }
 
-    .result-text {
-      font-size: 1.25rem;
-      line-height: 1.7;
-      color: #ccc;
-      margin-bottom: 32px;
-    }
+        .highlight {
+            color: #ffb3d9;
+            font-weight: 600;
+            text-decoration: underline wavy #ff4d8c;
+            text-underline-offset: 8px;
+            animation: softGlow 2s infinite alternate;
+        }
 
-    .again-btn {
-      padding: 12px 32px;
-      font-size: 0.95rem;
-      background: transparent;
-      color: #888;
-      border: 1px solid #444;
-      border-radius: 50px;
-      cursor: pointer;
-      transition: all 0.3s;
-    }
+        @keyframes softGlow {
+            from { text-shadow: 0 0 2px #ff99bb; }
+            to { text-shadow: 0 0 12px #ff3388, 0 0 25px #ff66aa; }
+        }
 
-    .again-btn:hover {
-      color: #ccc;
-      border-color: #666;
-    }
+        /* 签名 */
+        .signature {
+            font-size: 1.3rem;
+            color: #ffe0f0;
+            margin-top: 10px;
+            font-style: italic;
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            gap: 12px;
+        }
 
-    /* 销毁动画 */
-    .burning {
-      animation: burn 1.2s ease forwards;
-    }
+        .signature span {
+            font-size: 1.8rem;
+            animation: wiggle 0.8s infinite alternate;
+            display: inline-block;
+        }
 
-    @keyframes burn {
-      0% {
-        opacity: 1;
-        transform: scale(1);
-        filter: blur(0);
-      }
-      50% {
-        opacity: 0.6;
-        transform: scale(0.98);
-        filter: blur(1px);
-      }
-      100% {
-        opacity: 0;
-        transform: scale(0.95);
-        filter: blur(4px);
-      }
-    }
+        @keyframes wiggle {
+            from { transform: rotate(-3deg); }
+            to { transform: rotate(3deg); }
+        }
 
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(10px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
+        /* 按钮区域 */
+        .button-group {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
 
-    /* 移动端优化 */
-    @media (max-width: 480px) {
-      h1 { font-size: 1.5rem; }
-      textarea { height: 140px; font-size: 1rem; }
-    }
-  </style>
+        .btn {
+            background: rgba(255, 120, 160, 0.2);
+            border: 1.5px solid #ff99bb;
+            padding: 0.9rem 2.2rem;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: 500;
+            color: #fff0f5;
+            letter-spacing: 2px;
+            cursor: pointer;
+            backdrop-filter: blur(6px);
+            transition: 0.3s;
+            box-shadow: 0 0 15px rgba(255, 100, 150, 0.3);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            font-family: inherit;
+        }
+
+        .btn:hover {
+            background: rgba(255, 130, 170, 0.4);
+            border-color: #ffc0d5;
+            box-shadow: 0 0 30px #ff66aa, 0 0 10px #ff99bb inset;
+            transform: scale(1.02);
+            color: white;
+        }
+
+        .btn:active {
+            transform: scale(0.98);
+        }
+
+        /* 飘浮爱心 (JS生成) */
+        .floating-heart {
+            position: fixed;
+            pointer-events: none;
+            z-index: 50;
+            font-size: 1.8rem;
+            animation: floatUp 4s ease-out forwards;
+            opacity: 0.8;
+            filter: drop-shadow(0 0 8px #ff4d8c);
+            color: #ff6b9d;
+        }
+
+        @keyframes floatUp {
+            0% { opacity: 0.9; transform: translateY(0) scale(0.6) rotate(0deg); }
+            30% { opacity: 1; }
+            100% { opacity: 0; transform: translateY(-300px) scale(1.8) rotate(25deg); }
+        }
+
+        /* 响应式调整 */
+        @media (max-width: 600px) {
+            .card { padding: 1.8rem 1.2rem; }
+            .title { font-size: 2.4rem; letter-spacing: 2px; }
+            .message p { font-size: 1.2rem; }
+            .big-heart { width: 70px; height: 70px; }
+            .btn { padding: 0.7rem 1.4rem; font-size: 1rem; }
+        }
+    </style>
 </head>
 <body>
-  <div class="container">
-    <!-- 输入状态 -->
-    <div id="input-area">
-      <h1>情绪垃圾桶</h1>
-      <p class="subtitle">把不想说的话丢进来，它会帮你悄悄销毁</p>
-      
-      <textarea 
-        id="message" 
-        placeholder="今天有什么想倒出来的……&#10;不用怕，这里不会留下任何痕迹。"
-        maxlength="500"
-      ></textarea>
-      
-      <button class="btn" id="submit-btn" onclick="submitMessage()">扔进去</button>
+
+    <!-- 星空背景（由JS生成） -->
+    <div class="stars" id="starsContainer"></div>
+
+    <!-- 主卡片 -->
+    <div class="card">
+        <h1 class="title">致 佳 佳</h1>
+        <div class="sub">✨ 星光予你 · 心动予我 ✨</div>
+
+        <!-- 大爱心与装饰 -->
+        <div class="heart-area">
+            <svg class="big-heart" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5C2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3C19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill="#ff4d6d" stroke="#ffb3c6" stroke-width="0.5"/>
+            </svg>
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="#ffb3d9">
+                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5C2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3C19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill="#ff8ab3"/>
+            </svg>
+        </div>
+
+        <!-- 表白文字 -->
+        <div class="message">
+            <p>
+                佳佳，<br>
+                你是我 <span class="highlight">宇宙里最温柔的奇迹</span><br>
+                遇见你之后，所有的星星都 <span class="highlight">落在我心上</span> ♡
+            </p>
+        </div>
+
+        <!-- 署名 -->
+        <div class="signature">
+            <span>💌</span> 永远偏爱你的人
+        </div>
+
+        <!-- 互动按钮 -->
+        <div class="button-group">
+            <button class="btn" id="heartBtn">
+                <span>❤️</span> 点我心动
+            </button>
+            <button class="btn" id="starBtn">
+                <span>✨</span> 为你摘星
+            </button>
+        </div>
     </div>
 
-    <!-- 结果状态 -->
-    <div class="result" id="result-area">
-      <div class="result-icon">✧</div>
-      <div class="result-text" id="result-text"></div>
-      <button class="again-btn" onclick="reset()">再扔一次</button>
-    </div>
-  </div>
+    <script>
+        (function() {
+            // ----- 1. 生成星空背景 -----
+            const starsContainer = document.getElementById('starsContainer');
+            const starCount = 120;
 
-  <script>
-    const comfortMessages = [
-      "已经帮你烧掉了。宇宙收到了你的情绪。",
-      "好了，这些话再也不会回来烦你。",
-      "扔干净了。你现在可以轻松一点了。",
-      "它们变成灰烬了，而你还在。这就够了。",
-      "已销毁。今晚可以睡得沉一点。",
-      "这些重量，我帮你接下了。",
-      "消失了。就像从未存在过一样。",
-      "好了，释放完毕。你做得很好。",
-      "情绪被接住了，然后轻轻放下。",
-      "这里很安全。说出来的就已经轻了一半。"
-    ];
+            for (let i = 0; i < starCount; i++) {
+                const star = document.createElement('div');
+                star.classList.add('star');
+                const size = Math.random() * 3 + 1.5; // 1.5px ~ 4.5px
+                star.style.width = size + 'px';
+                star.style.height = size + 'px';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                // 随机闪烁持续时间 2~6s
+                const duration = Math.random() * 4 + 2;
+                star.style.setProperty('--duration', duration + 's');
+                // 随机延迟，让星星错峰闪烁
+                star.style.animationDelay = Math.random() * 5 + 's';
+                starsContainer.appendChild(star);
+            }
 
-    function submitMessage() {
-      const textarea = document.getElementById('message');
-      const btn = document.getElementById('submit-btn');
-      const text = textarea.value.trim();
+            // ----- 2. 飘浮爱心/星星特效 (通用) -----
+            function createFloatingHeart(emoji = '❤️', count = 1) {
+                for (let i = 0; i < count; i++) {
+                    const heart = document.createElement('div');
+                    heart.classList.add('floating-heart');
+                    heart.textContent = emoji;
 
-      if (!text) {
-        textarea.style.borderColor = '#664444';
-        setTimeout(() => textarea.style.borderColor = '#333', 800);
-        return;
-      }
+                    // 随机位置 (以视口中心为基准)
+                    const x = window.innerWidth * (0.2 + Math.random() * 0.6);
+                    const y = window.innerHeight * (0.4 + Math.random() * 0.3);
+                    heart.style.left = x + 'px';
+                    heart.style.top = y + 'px';
 
-      btn.disabled = true;
-      textarea.classList.add('burning');
+                    // 随机大小
+                    const scale = 1.2 + Math.random() * 1.2;
+                    heart.style.fontSize = (16 * scale) + 'px';
 
-      setTimeout(() => {
-        // 隐藏输入区，显示结果
-        document.getElementById('input-area').style.display = 'none';
-        const resultArea = document.getElementById('result-area');
-        const resultText = document.getElementById('result-text');
-        
-        // 随机安慰语
-        const randomMsg = comfortMessages[Math.floor(Math.random() * comfortMessages.length)];
-        resultText.textContent = randomMsg;
-        
-        resultArea.classList.add('show');
-      }, 1100);
-    }
+                    // 随机动画时长
+                    const duration = 3 + Math.random() * 2.5;
+                    heart.style.animationDuration = duration + 's';
 
-    function reset() {
-      const textarea = document.getElementById('message');
-      const btn = document.getElementById('submit-btn');
-      const resultArea = document.getElementById('result-area');
-      const inputArea = document.getElementById('input-area');
+                    // 随机旋转方向
+                    const rotate = (Math.random() * 60 - 30) + 'deg';
+                    heart.style.transform = `rotate(${rotate})`;
 
-      resultArea.classList.remove('show');
-      resultArea.style.display = 'none';
-      
-      setTimeout(() => {
-        inputArea.style.display = 'block';
-        textarea.value = '';
-        textarea.classList.remove('burning');
-        btn.disabled = false;
-        textarea.focus();
-      }, 300);
-    }
+                    document.body.appendChild(heart);
 
-    // 支持 Ctrl + Enter 提交
-    document.getElementById('message').addEventListener('keydown', function(e) {
-      if (e.ctrlKey && e.key === 'Enter') {
-        submitMessage();
-      }
-    });
-  </script>
+                    // 动画结束后移除元素
+                    setTimeout(() => {
+                        heart.remove();
+                    }, duration * 1000);
+                }
+            }
+
+            // ----- 3. 绑定按钮事件 -----
+            const heartBtn = document.getElementById('heartBtn');
+            const starBtn = document.getElementById('starBtn');
+
+            // 爱心按钮: 飘出爱心 + 轻微震动
+            heartBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                createFloatingHeart('❤️', 8);
+                createFloatingHeart('💖', 5);
+                createFloatingHeart('💗', 5);
+
+                // 让大爱心跳得更欢快 (临时增强动画)
+                const bigHeart = document.querySelector('.big-heart');
+                bigHeart.style.animation = 'none';
+                bigHeart.offsetHeight; // 触发重绘
+                bigHeart.style.animation = 'heartBeat 0.9s infinite ease-in-out';
+
+                // 2秒后恢复原来的节奏
+                setTimeout(() => {
+                    bigHeart.style.animation = 'heartBeat 1.8s infinite ease-in-out';
+                }, 2000);
+
+                // 按钮小反馈
+                heartBtn.style.transform = 'scale(0.95)';
+                setTimeout(() => heartBtn.style.transform = '', 150);
+            });
+
+            // 摘星按钮: 飘出星星和爱心
+            starBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                createFloatingHeart('✨', 8);
+                createFloatingHeart('⭐', 6);
+                createFloatingHeart('🌟', 4);
+                createFloatingHeart('💫', 4);
+
+                // 卡片微光闪动
+                const card = document.querySelector('.card');
+                card.style.transition = 'box-shadow 0.2s';
+                card.style.boxShadow = '0 0 50px #ffb3d9, 0 0 0 2px rgba(255, 200, 230, 0.4) inset';
+                setTimeout(() => {
+                    card.style.boxShadow = '0 30px 50px rgba(0, 0, 0, 0.6), 0 0 0 2px rgba(255, 200, 230, 0.1) inset';
+                }, 500);
+
+                starBtn.style.transform = 'scale(0.95)';
+                setTimeout(() => starBtn.style.transform = '', 150);
+            });
+
+            // ----- 4. 页面加载时自动飘出一些爱心 (营造氛围) -----
+            window.addEventListener('load', () => {
+                setTimeout(() => {
+                    createFloatingHeart('💕', 4);
+                    createFloatingHeart('✨', 3);
+                }, 400);
+                setTimeout(() => {
+                    createFloatingHeart('❤️', 3);
+                    createFloatingHeart('💖', 3);
+                }, 1200);
+            });
+
+            // ----- 5. 随机点击背景也可以飘小爱心 (彩蛋) -----
+            document.body.addEventListener('click', (e) => {
+                // 避免按钮点击时重复触发（按钮自己的事件已处理）
+                if (e.target.closest('.btn')) return;
+                // 在点击位置附近生成1-2个爱心
+                const x = e.clientX;
+                const y = e.clientY;
+                for (let i = 0; i < 2; i++) {
+                    const heart = document.createElement('div');
+                    heart.classList.add('floating-heart');
+                    heart.textContent = i === 0 ? '❤️' : '✨';
+                    heart.style.left = (x - 20 + Math.random() * 40) + 'px';
+                    heart.style.top = (y - 20 + Math.random() * 40) + 'px';
+                    heart.style.fontSize = (18 + Math.random() * 12) + 'px';
+                    heart.style.animationDuration = (2.5 + Math.random() * 2) + 's';
+                    document.body.appendChild(heart);
+                    setTimeout(() => heart.remove(), 4000);
+                }
+            });
+
+            // 平滑处理窗口大小改变 (防止爱心位置错乱，但无伤大雅)
+            // 另外也可以给大爱心添加一个额外的装饰
+        })();
+    </script>
 </body>
 </html>
